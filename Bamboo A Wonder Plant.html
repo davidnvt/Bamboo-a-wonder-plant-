@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bamboo, A Wonder Plant | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-wrap { overflow-x: auto; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 4px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 58%; min-width: 200px; line-height: 1.5; padding: 7px 6px; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .reading-panel h1 { margin-bottom: 4px; }
+    .reading-panel p.subtitle { text-align: center; font-style: italic; margin-bottom: 20px; }
+    .people-box { border: 1px solid #000; padding: 10px 16px; margin-bottom: 14px; line-height: 1.9; width: fit-content; min-width: 260px; }
+    .people-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .sa-item { margin-bottom: 14px; font-size: 15px; line-height: 1.6; }
+    .sa-q { margin-bottom: 6px; }
+    .sa-q b { margin-right: 8px; }
+    .sa-item .gap { width: 180px; margin: 0 0 0 22px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Bamboo, A Wonder Plant</h1>
+        <p class="subtitle">Strength, versatility, and fragility of a global resource</p>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="para-letter">A</span>Every year, during the rainy season, the mountain gorillas of central Africa <span class="v b2" data-word="migrate" data-level="b2">migrate</span> to the lower slopes of the Virunga Mountains to <span class="v c1" data-word="graze" data-level="c1">graze</span> on bamboo. For the 650 or so that remain in the wild, it's a <span class="v b2" data-word="vital" data-level="b2">vital</span> food source. Without it, says Ian Redmond, chairman of the Ape Alliance, their chances of survival would be reduced <span class="v b2" data-word="significantly" data-level="b2">significantly</span>. Gorillas aren't the only locals keen on bamboo. For the people who live close to the Virungas, it's a valuable and <span class="v c1" data-word="versatile" data-level="c1">versatile</span> <span class="v b2" data-word="raw material" data-level="b2">raw material</span>. But in the past 100 years or so, resources have come under increasing pressure as populations have <span class="v b2" data-word="exploded" data-level="b2">exploded</span> and large areas of bamboo forest have been <span class="v b2" data-word="cleared" data-level="b2">cleared</span> to make way for commercial <span class="v b2" data-word="plantations" data-level="b2">plantations</span>. Sadly, this isn't an <span class="v b2" data-word="isolated" data-level="b2">isolated</span> story. All over the world, the ranges of many bamboo species appear to be <span class="v b2" data-word="shrinking" data-level="b2">shrinking</span>, <span class="v b2" data-word="endangering" data-level="b2">endangering</span> the people and animals that depend upon them.</p>
+        <p><span class="para-letter">B</span>Despite bamboo's importance, we know surprisingly little about it. A recent report published by the UN Environment Programme (UNEP) and the International Network for Bamboo and Rattan (INBAR) has revealed just how <span class="v c1" data-word="profound" data-level="c1">profound</span> our <span class="v c1" data-word="ignorance" data-level="c1">ignorance</span> of global bamboo resources is, particularly in relation to <span class="v b2" data-word="conservation" data-level="b2">conservation</span>. There are almost 1,600 recognised species of bamboo, but the report <span class="v b2" data-word="concentrated on" data-level="b2">concentrated on</span> the 1,200 or so woody varieties <span class="v c1" data-word="distinguished" data-level="c1">distinguished</span> by the strong <span class="v b2" data-word="stems" data-level="b2">stems</span>, or 'culms', that most people associate with this versatile plant. Of these, only 38 'priority species' identified for their commercial value have been the subject of any real scientific research to date. This problem isn't confined to bamboo. Compared to the work carried out on animals, the science of assessing the conservation status of plants is still <span class="v c1" data-word="in its infancy" data-level="c1">in its infancy</span>. 'People have only started looking at this during the past 10-15 years, and only now are they understanding how to go about it <span class="v c1" data-word="systematically" data-level="c1">systematically</span>', says Dr Valerie Kapos, one of the report's authors.</p>
+        <p><span class="para-letter">C</span>Bamboo tends to grow in 'stands' (or groups) made up of individual plants that grow from roots known as <span class="v c2" data-word="rhizomes" data-level="c2">rhizomes</span>. It is the world's fastest-growing woody plant and some species grow over a metre in one day. But the plant's <span class="v c1" data-word="ecological" data-level="c1">ecological</span> role <span class="v c1" data-word="extends beyond" data-level="c1">extends beyond</span> providing food for wildlife. Its rhizome systems, which lie in the top layers of the soil, are crucial in preventing soil <span class="v c1" data-word="erosion" data-level="c1">erosion</span>. And there is growing evidence that bamboo plays an important part in determining forest structure and <span class="v c1" data-word="dynamics" data-level="c1">dynamics</span>. 'Bamboo's pattern of mass flowering and mass death leaves behind large areas of dry <span class="v c2" data-word="biomass" data-level="c2">biomass</span> that attract <span class="v b2" data-word="wildfire" data-level="b2">wildfire</span>,' says Kapos. 'When these burn, they create patches of open ground far bigger than would be left by a fallen tree. Patchiness helps to preserve <span class="v b2" data-word="diversity" data-level="b2">diversity</span> because certain plant species do better during the early stages of <span class="v c1" data-word="regeneration" data-level="c1">regeneration</span> when there are gaps in the <span class="v c1" data-word="canopy" data-level="c1">canopy</span>.'</p>
+        <p><span class="para-letter">D</span>However, bamboo's most immediate <span class="v c1" data-word="significance" data-level="c1">significance</span> lies in its economic value. Many countries, particularly in Asia, are involved in the trade of bamboo products. Modern processing techniques mean it can be used in a variety of ways, for example as flooring and <span class="v c2" data-word="laminates" data-level="c2">laminates</span>. Traditionally it is used in construction, but one of the fastest growing bamboo products is paper – 25 per cent of paper produced in India is made from bamboo <span class="v b2" data-word="fibre" data-level="b2">fibre</span>. Of course, bamboo's main function has always been in <span class="v b2" data-word="domestic" data-level="b2">domestic</span> applications, and as a locally traded product it is worth about US $4.5 billion annually. Bamboo is often the only <span class="v c1" data-word="readily available" data-level="c1">readily available</span> raw material for people in many developing countries, says Chris Stapleton, a research associate at the UK's Royal Botanic Gardens. 'Bamboo can be <span class="v b2" data-word="harvested" data-level="b2">harvested</span> from forest areas or grown quickly elsewhere, and then <span class="v b2" data-word="converted" data-level="b2">converted</span> simply without expensive machinery or facilities', he says. 'In this way, it contributes <span class="v c1" data-word="substantially" data-level="c1">substantially</span> to <span class="v c2" data-word="poverty alleviation" data-level="c2">poverty alleviation</span>.'</p>
+        <p><span class="para-letter">E</span>Keen <span class="v c2" data-word="horticulturists" data-level="c2">horticulturists</span> will spot an apparent <span class="v c1" data-word="contradiction" data-level="c1">contradiction</span> in the worrying picture painted by the UNEP-INBAR report. Those in the West who've followed the recent <span class="v c2" data-word="vogue" data-level="c2">vogue</span> for cultivating <span class="v b2" data-word="exotic" data-level="b2">exotic</span> species in their gardens will point out that, if it isn't <span class="v c1" data-word="kept in check" data-level="c1">kept in check</span>, bamboo can cause real problems. 'In a lot of places, the people who live with bamboo don't <span class="v c1" data-word="perceive" data-level="c1">perceive</span> it as being under threat in any way,' says Kapos. 'In fact, a lot of bamboo species are very <span class="v c1" data-word="invasive" data-level="c1">invasive</span> if they've been introduced.' So why are so many species endangered? There are two separate issues here, says Ray Townsend, <span class="v c2" data-word="arboretum" data-level="c2">arboretum</span> manager at the Royal Botanic Gardens. 'Some plants are threatened because they can't survive in the <span class="v b2" data-word="habitat" data-level="b2">habitat</span> – they aren't strong enough or there aren't enough of them, perhaps. But bamboo can take care of itself – it's strong enough to survive if left alone. What is under threat is its habitat. When forest goes, it's converted into something else: then there isn't anywhere for forest plants such as bamboo to grow.'</p>
+        <p><span class="para-letter">F</span>Around the world, bamboo species are <span class="v c1" data-word="routinely" data-level="c1">routinely</span> protected as part of forest <span class="v b2" data-word="ecosystems" data-level="b2">ecosystems</span> in national parks and <span class="v b2" data-word="reserves" data-level="b2">reserves</span>, but there is <span class="v c1" data-word="next to nothing" data-level="c1">next to nothing</span> that protects bamboo in the wild <span class="v c1" data-word="for its own sake" data-level="c1">for its own sake</span>. The UNEP-INBAR report will help conservationists to <span class="v b2" data-word="establish" data-level="b2">establish</span> effective measures aimed at protecting valuable wild bamboo species. Townsend, too, sees the UNEP-INBAR report as an important step forward in promoting the cause of bamboo conservation. 'Until now, bamboo has been perceived as a <span class="v c1" data-word="second-class" data-level="c1">second-class</span> plant. When you talk about places like the Amazon, everyone always thinks about hardwoods. Of course, these are significant but there's a tendency to <span class="v c1" data-word="overlook" data-level="c1">overlook</span> the plants they are associated with, which are often bamboo species.'</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: "B", q2: "E", q3: "D", q4: "A", q5: "B", q6: "D", q7: "C",
+        q8: "B", q9: "A", q10: "B", q11: "D",
+        q12: ["soil erosion", "erosion"], q13: ["paper"]
+    };
+    const PARAS = 'ABCDEF'.split('');
+    const PEOPLE = { A: "Ian Redmond", B: "Valerie Kapos", C: "Chris Stapleton", D: "Ray Townsend" };
+
+    const paraItems = [
+        { num: 1, text: "an assessment of current levels of knowledge about bamboo" },
+        { num: 2, text: "a comparison between bamboo and more fragile plants" },
+        { num: 3, text: "details of the commercial significance of bamboo" },
+        { num: 4, text: "a human development that is threatening the availability of bamboo" },
+        { num: 5, text: "a description of the limited extent of existing research on bamboo" },
+        { num: 6, text: "examples of the uses to which bamboo is put" },
+        { num: 7, text: "an explanation of how bamboo may contribute to the survival of a range of plants" }
+    ];
+    const peopleItems = [
+        { num: 8, text: "Some people do not regard bamboo as an endangered plant species." },
+        { num: 9, text: "A scarcity of bamboo places certain wildlife under threat." },
+        { num: 10, text: "Research methods investigating endangered plants have yet to be fully developed." },
+        { num: 11, text: "The greatest danger to bamboo is disturbance of the places it grows in." }
+    ];
+    const shortQs = {
+        12: "What ecological problem do the roots of bamboo help to control?",
+        13: "Which bamboo product is undergoing market expansion?"
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "an <b>assessment</b> of <b>current levels of knowledge</b> about bamboo",
+            loc: "Đoạn B, câu 1 và câu 2",
+            quote: "Despite bamboo's importance, <b>we know surprisingly little about it</b>. A recent report ... has revealed <b>just how profound our ignorance of global bamboo resources is</b>, particularly in relation to conservation.",
+            vi: "\"current levels of knowledge\" (mức hiểu biết hiện nay) ứng với \"we know surprisingly little\" và \"how profound our ignorance ... is\" (sự thiếu hiểu biết lớn đến mức nào). \"assessment\" (sự đánh giá) ứng với bản báo cáo của UNEP và INBAR đã chỉ ra điều đó. Đáp án: <b>B</b>.",
+            tip: "Câu 1 và câu 5 đều có đáp án B. Đề ghi \"NB You may use any letter more than once\", nên một đoạn có thể là đáp án của nhiều câu."
+        },
+        2: {
+            kw: "a <b>comparison</b> between bamboo and <b>more fragile plants</b>",
+            loc: "Đoạn E, câu 7 và câu 8",
+            quote: "'<b>Some plants are threatened because they can't survive</b> in the habitat – <b>they aren't strong enough</b> or there aren't enough of them, perhaps. <b>But bamboo can take care of itself</b> – it's strong enough to survive if left alone.'",
+            vi: "\"more fragile plants\" (cây yếu ớt hơn) ứng với \"some plants ... aren't strong enough\". Từ nối \"But\" đặt hai bên cạnh nhau: các cây kia không đủ khỏe để sống sót, còn tre thì tự lo được cho mình. Đó chính là phép so sánh. Đáp án: <b>E</b>.",
+            tip: "Các từ nối đối lập như but, whereas, unlike là dấu hiệu của phép so sánh."
+        },
+        3: {
+            kw: "details of the <b>commercial significance</b> of bamboo",
+            loc: "Đoạn D, câu 1, câu 2 và câu 5",
+            quote: "However, bamboo's most immediate significance lies in its <b>economic value</b>. Many countries, particularly in Asia, are involved in <b>the trade of bamboo products</b>. ... as a locally traded product it is <b>worth about US $4.5 billion annually</b>.",
+            vi: "\"commercial significance\" (tầm quan trọng thương mại) = \"economic value\" (giá trị kinh tế). \"details\" ứng với các chi tiết: nhiều nước buôn bán sản phẩm tre, 25% giấy ở Ấn Độ làm từ tre, giá trị khoảng 4,5 tỷ USD mỗi năm. Đáp án: <b>D</b>.",
+            tip: "Đoạn A có \"commercial plantations\", nhưng đó là đồn điền thay thế rừng tre (một mối đe dọa), không nói về giá trị thương mại của tre."
+        },
+        4: {
+            kw: "a <b>human development</b> that is <b>threatening the availability</b> of bamboo",
+            loc: "Đoạn A, câu 6",
+            quote: "But in the past 100 years or so, resources have come under increasing pressure as <b>populations have exploded</b> and <b>large areas of bamboo forest have been cleared to make way for commercial plantations</b>.",
+            vi: "\"human development\" (sự phát triển của con người) ứng với dân số bùng nổ và việc phá rừng tre để làm đồn điền thương mại. \"threatening the availability\" (đe dọa nguồn tre) = \"resources have come under increasing pressure\". Đáp án: <b>A</b>.",
+            tip: "Đoạn E cũng nói về mối đe dọa (rừng bị chuyển đổi), nhưng ý chính ở đó là so sánh tre với các cây khác. Đoạn A nêu rõ nguyên nhân từ con người: dân số và đồn điền."
+        },
+        5: {
+            kw: "the <b>limited extent</b> of <b>existing research</b> on bamboo",
+            loc: "Đoạn B, câu 4",
+            quote: "Of these, <b>only 38</b> 'priority species' identified for their commercial value <b>have been the subject of any real scientific research to date</b>.",
+            vi: "\"limited extent\" (phạm vi hạn chế) ứng với \"only 38\" trong khoảng 1.200 loài tre thân gỗ. \"existing research\" (nghiên cứu hiện có) = \"real scientific research to date\". Đáp án: <b>B</b>.",
+            tip: "Phân biệt với câu 1: câu 1 nói về mức <b>hiểu biết</b> chung (we know surprisingly little), câu 5 nói về số lượng <b>nghiên cứu</b> (only 38 species). Cả hai đều nằm ở đoạn B."
+        },
+        6: {
+            kw: "<b>examples of the uses</b> to which bamboo is put",
+            loc: "Đoạn D, câu 3 và câu 4",
+            quote: "Modern processing techniques mean it can be used in a variety of ways, <b>for example as flooring and laminates</b>. Traditionally it is used in <b>construction</b>, but one of the fastest growing bamboo products is <b>paper</b>...",
+            vi: "\"examples\" = \"for example\". \"uses\" ứng với các cách dùng tre: làm sàn nhà, ván ép nhiều lớp, xây dựng, làm giấy, đồ dùng trong nhà (\"domestic applications\"). Đáp án: <b>D</b>.",
+            tip: "Đoạn A nói tre là \"versatile raw material\" (nguyên liệu đa năng) nhưng không đưa ví dụ cụ thể. Đề hỏi \"examples\" nên cần đoạn có liệt kê."
+        },
+        7: {
+            kw: "how bamboo may <b>contribute to the survival of a range of plants</b>",
+            loc: "Đoạn C, câu 6 đến câu 8",
+            quote: "'Bamboo's pattern of mass flowering and mass death leaves behind large areas of dry biomass that attract wildfire... When these burn, they create patches of open ground ... <b>Patchiness helps to preserve diversity</b> because <b>certain plant species do better</b> during the early stages of regeneration when there are gaps in the canopy.'",
+            vi: "\"contribute to the survival of a range of plants\" ứng với \"helps to preserve diversity\" (giúp bảo tồn sự đa dạng) và \"certain plant species do better\". \"an explanation of how\" ứng với chuỗi nguyên nhân: tre ra hoa rồi chết hàng loạt → để lại sinh khối khô → cháy rừng → tạo các khoảng đất trống → một số loài cây phát triển tốt hơn. Đáp án: <b>C</b>.",
+            tip: "Câu về \"rhizome systems ... preventing soil erosion\" cũng ở đoạn C, nhưng đó là vai trò chống xói mòn, không giải thích việc giúp các loài cây khác sống sót."
+        },
+        8: {
+            kw: "Some people <b>do not regard</b> bamboo as an <b>endangered</b> plant species.",
+            loc: "Đoạn E, câu 3",
+            quote: "'In a lot of places, <b>the people who live with bamboo don't perceive it as being under threat</b> in any way,' says <b>Kapos</b>.",
+            vi: "\"do not regard\" = \"don't perceive\" (không cho rằng). \"endangered\" = \"under threat\" (bị đe dọa). \"some people\" = \"the people who live with bamboo\". Đáp án: <b>B</b> (Valerie Kapos).",
+            tip: "Câu trước đó trong đoạn E nói về người làm vườn ở phương Tây, nhưng câu nói trực tiếp ý này là của Kapos."
+        },
+        9: {
+            kw: "A <b>scarcity of bamboo</b> places certain <b>wildlife under threat</b>.",
+            loc: "Đoạn A, câu 2 và câu 3",
+            quote: "For the 650 or so that remain in the wild, it's a vital food source. <b>Without it</b>, says <b>Ian Redmond</b>, chairman of the Ape Alliance, <b>their chances of survival would be reduced significantly</b>.",
+            vi: "\"scarcity of bamboo\" (sự khan hiếm tre) = \"without it\". \"certain wildlife\" = loài khỉ đột núi (mountain gorillas). \"under threat\" = \"chances of survival would be reduced significantly\". Đáp án: <b>A</b> (Ian Redmond).",
+            tip: "Cuối đoạn A cũng nói việc tre bị thu hẹp đe dọa động vật, nhưng câu đó không gắn với ai. Người phát biểu ý này là Redmond."
+        },
+        10: {
+            kw: "<b>Research methods</b> investigating endangered plants have <b>yet to be fully developed</b>.",
+            loc: "Đoạn B, câu 6 và câu 7",
+            quote: "Compared to the work carried out on animals, the science of assessing the conservation status of plants is <b>still in its infancy</b>. 'People have only started looking at this during the past 10-15 years, and <b>only now are they understanding how to go about it systematically</b>', says <b>Dr Valerie Kapos</b>...",
+            vi: "\"yet to be fully developed\" (chưa phát triển đầy đủ) = \"still in its infancy\" (vẫn còn sơ khai) và \"only now are they understanding how to go about it\". \"research methods\" ứng với \"how to go about it systematically\" (cách tiến hành một cách có hệ thống). Đáp án: <b>B</b> (Valerie Kapos).",
+            tip: "Kapos xuất hiện ở các đoạn B, C và E. Một người có thể là đáp án của nhiều câu."
+        },
+        11: {
+            kw: "The <b>greatest danger</b> to bamboo is <b>disturbance of the places it grows in</b>.",
+            loc: "Đoạn E, câu 9 và câu 10",
+            quote: "'...bamboo can take care of itself – it's strong enough to survive if left alone. <b>What is under threat is its habitat</b>. When forest goes, it's converted into something else: then <b>there isn't anywhere for forest plants such as bamboo to grow</b>.'",
+            vi: "\"the places it grows in\" = \"its habitat\" (môi trường sống). \"disturbance\" (sự xáo trộn) ứng với \"when forest goes, it's converted into something else\". Townsend nói bản thân tre đủ khỏe, thứ thật sự bị đe dọa là môi trường sống. Đáp án: <b>D</b> (Ray Townsend).",
+            tip: "Đoạn trích này nằm sau \"says Ray Townsend, arboretum manager\". Với câu trích dài, hãy tìm tên người nói ở đầu đoạn trích."
+        },
+        12: {
+            kw: "What <b>ecological problem</b> do the <b>roots</b> of bamboo help to <b>control</b>?",
+            loc: "Đoạn C, câu 1 và câu 4",
+            quote: "Bamboo tends to grow in 'stands' ... that grow from <b>roots known as rhizomes</b>. ... Its <b>rhizome systems</b>, which lie in the top layers of the soil, are crucial in <b>preventing soil erosion</b>.",
+            vi: "\"roots\" = \"rhizomes\" (câu 1 đoạn C giải thích rhizomes là rễ). \"help to control\" = \"preventing\" (ngăn chặn). Vấn đề sinh thái là <b>soil erosion</b> (xói mòn đất).",
+            tip: "Đề cho tối đa hai từ, nên \"soil erosion\" là đầy đủ nhất. Ghi \"erosion\" cũng được chấm đúng."
+        },
+        13: {
+            kw: "Which bamboo product is <b>undergoing market expansion</b>?",
+            loc: "Đoạn D, câu 4",
+            quote: "Traditionally it is used in construction, but <b>one of the fastest growing bamboo products is paper</b> – 25 per cent of paper produced in India is made from bamboo fibre.",
+            vi: "\"undergoing market expansion\" (thị trường đang mở rộng) = \"fastest growing\" (tăng trưởng nhanh nhất). Sản phẩm đó là <b>paper</b> (giấy).",
+            tip: "Đừng điền \"construction\" vì đó là cách dùng truyền thống (\"Traditionally\"). Từ \"but\" báo hiệu ý mới."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 7 ? 'para' : (n <= 11 ? 'people' : 'gap');
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?'"’]/g, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        const v = user[`q${n}`];
+        if (kindOf(n) === 'gap') return CORRECT[`q${n}`].includes(norm(v));
+        return v === CORRECT[`q${n}`];
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function ansLabel(n, v) {
+        if (!v) return "(bỏ trống)";
+        if (kindOf(n) === 'people') return `${v}. ${PEOPLE[v]}`;
+        return esc(v);
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const key = CORRECT['q' + n];
+        const ans = Array.isArray(key) ? key[0] : key;
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${ansLabel(n, user['q' + n])}</u> | Đáp án: <u>${ansLabel(n, ans)}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function matchTable(items, letters, dis) {
+        return `
+            <div class="match-wrap">
+            <table class="match-table">
+                <thead><tr><th></th>${letters.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+                <tbody>
+                ${items.map(it => `
+                    <tr id="q-${it.num}">
+                        <td><b>${it.num}</b>${it.text}</td>
+                        ${letters.map(L => `<td class="cell" data-q="${it.num}" data-val="${L}"><input type="radio" name="q${it.num}" value="${L}" aria-label="${it.num} ${L}" ${user['q' + it.num] === L ? 'checked' : ''} ${dis}></td>`).join('')}
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            </div>`;
+    }
+
+    const gapInput = n => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-para">
+            <h2>Questions 1–7</h2>
+            <div class="q-instr">
+                <p>Reading Passage has six sections, <b>A–F</b>.</p>
+                <p>Which section contains the following information?</p>
+                <p>Write the correct letter, <b>A–F</b>, in boxes 1–7 on your answer sheet.</p>
+                <p><b>NB</b> You may use any letter more than once.</p>
+            </div>
+            ${matchTable(paraItems, PARAS, dis)}
+            <div class="exp-title" id="paraExpTitle">Giải thích chi tiết câu 1–7</div>
+            ${paraItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-people">
+            <h2>Questions 8–11</h2>
+            <div class="q-instr">
+                <p>Look at the following statements (Questions 8–11) and the list of people below.</p>
+                <p>Match each statement with the correct person, <b>A, B, C</b> or <b>D</b>.</p>
+                <p>Write the correct letter, <b>A, B, C</b> or <b>D</b>, in boxes 8–11 on your answer sheet.</p>
+                <p><b>NB</b> You may use any letter more than once.</p>
+            </div>
+            <div class="people-box">
+                <h3>List of People</h3>
+                ${Object.entries(PEOPLE).map(([L, name]) => `<div><b>${L}</b>&nbsp;&nbsp;${name}</div>`).join('')}
+            </div>
+            ${matchTable(peopleItems, Object.keys(PEOPLE), dis)}
+            <div class="exp-title" id="peopleExpTitle">Giải thích chi tiết câu 8–11</div>
+            ${peopleItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 12 and 13</h2>
+            <div class="q-instr">
+                <p>Answer the questions below.</p>
+                <p>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 12 and 13 on your answer sheet.</p>
+            </div>
+            ${[12, 13].map(n => `
+            <div class="sa-item">
+                <div class="sa-q"><b>${n}</b>${shortQs[n]}</div>
+                ${gapInput(n)}
+            </div>`).join('')}
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 12 và 13</div>
+            ${[12, 13].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (1–11)
+        for (let n = 1; n <= 11; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                updateNav();
+            }));
+        }
+        // Bấm vào ô trong bảng cũng chọn được
+        document.querySelectorAll('.match-table td.cell').forEach(td => td.addEventListener('click', e => {
+            if (submitted || e.target.tagName === 'INPUT' || !getSelection().isCollapsed) return;
+            const r = td.querySelector('input'); r.checked = true; r.dispatchEvent(new Event('change'));
+        }));
+        // Ô điền từ (12–13)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'gap') {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            } else {
+                document.querySelectorAll(`#q-${n} td.cell`).forEach(td => {
+                    if (td.dataset.val === CORRECT['q' + n]) td.classList.add('is-correct');
+                    else if (td.dataset.val === user['q' + n]) td.classList.add('is-wrong');
+                });
+            }
+        }
+        ['paraExpTitle', 'gapExpTitle', 'peopleExpTitle'].forEach(id => document.getElementById(id).classList.add('show'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "migrate", lvl: "b2", en: "to move from one area to another, often with the seasons", vn: "di cư", syn: "move, relocate, travel", ipa: "/maɪˈɡreɪt/", context: "the mountain gorillas ... migrate to the lower slopes" },
+        { w: "graze", lvl: "c1", en: "to eat plants that are growing", vn: "gặm cỏ, ăn thực vật", syn: "feed, browse, eat", ipa: "/ɡreɪz/", context: "to graze on bamboo" },
+        { w: "vital", lvl: "b2", en: "absolutely necessary", vn: "thiết yếu, sống còn", syn: "essential, crucial, indispensable", ipa: "/ˈvaɪ.təl/", context: "it's a vital food source" },
+        { w: "significantly", lvl: "b2", en: "in a large or important way", vn: "đáng kể", syn: "considerably, substantially, markedly", ipa: "/sɪɡˈnɪf.ɪ.kənt.li/", context: "their chances of survival would be reduced significantly" },
+        { w: "versatile", lvl: "c1", en: "able to be used in many different ways", vn: "đa năng, đa dụng", syn: "adaptable, multipurpose, flexible", ipa: "/ˈvɜː.sə.taɪl/", context: "a valuable and versatile raw material" },
+        { w: "raw material", lvl: "b2", en: "a basic substance used to make products", vn: "nguyên liệu thô", syn: "resource, base material", ipa: "phrase", context: "a valuable and versatile raw material" },
+        { w: "exploded", lvl: "b2", en: "increased suddenly and greatly", vn: "bùng nổ", syn: "soared, surged, mushroomed", ipa: "/ɪkˈspləʊ.dɪd/", context: "as populations have exploded" },
+        { w: "cleared", lvl: "b2", en: "having had trees or plants removed from an area", vn: "bị phát quang, bị phá", syn: "removed, cut down, felled", ipa: "/klɪəd/", context: "large areas of bamboo forest have been cleared" },
+        { w: "plantations", lvl: "b2", en: "large farms growing one crop for sale", vn: "đồn điền", syn: "estates, farms, crop fields", ipa: "/plænˈteɪ.ʃənz/", context: "to make way for commercial plantations" },
+        { w: "isolated", lvl: "b2", en: "happening only once; not part of a pattern", vn: "riêng lẻ, cá biệt", syn: "single, one-off, unique", ipa: "/ˈaɪ.sə.leɪ.tɪd/", context: "this isn't an isolated story" },
+        { w: "shrinking", lvl: "b2", en: "becoming smaller", vn: "thu hẹp", syn: "decreasing, contracting, dwindling", ipa: "/ˈʃrɪŋ.kɪŋ/", context: "the ranges of many bamboo species appear to be shrinking" },
+        { w: "endangering", lvl: "b2", en: "putting someone or something at risk", vn: "gây nguy hiểm, đe dọa", syn: "threatening, jeopardising, imperilling", ipa: "/ɪnˈdeɪn.dʒər.ɪŋ/", context: "endangering the people and animals that depend upon them" },
+        { w: "profound", lvl: "c1", en: "very great or deep", vn: "sâu sắc, nghiêm trọng", syn: "deep, intense, extreme", ipa: "/prəˈfaʊnd/", context: "just how profound our ignorance ... is" },
+        { w: "ignorance", lvl: "c1", en: "lack of knowledge or information", vn: "sự thiếu hiểu biết", syn: "unawareness, lack of knowledge", ipa: "/ˈɪɡ.nər.əns/", context: "our ignorance of global bamboo resources" },
+        { w: "conservation", lvl: "b2", en: "the protection of plants, animals and natural areas", vn: "sự bảo tồn", syn: "preservation, protection", ipa: "/ˌkɒn.səˈveɪ.ʃən/", context: "particularly in relation to conservation" },
+        { w: "concentrated on", lvl: "b2", en: "focused attention on", vn: "tập trung vào", syn: "focused on, centred on", ipa: "phrase", context: "the report concentrated on the 1,200 or so woody varieties" },
+        { w: "distinguished", lvl: "c1", en: "recognised as different by a particular feature", vn: "được phân biệt", syn: "characterised, marked out, identified", ipa: "/dɪˈstɪŋ.ɡwɪʃt/", context: "distinguished by the strong stems" },
+        { w: "stems", lvl: "b2", en: "the main long thin parts of plants", vn: "thân cây", syn: "stalks, trunks, culms", ipa: "/stemz/", context: "the strong stems, or 'culms'" },
+        { w: "in its infancy", lvl: "c1", en: "at a very early stage of development", vn: "còn sơ khai", syn: "at an early stage, undeveloped, new", ipa: "phrase", context: "the science ... is still in its infancy" },
+        { w: "systematically", lvl: "c1", en: "using a fixed and organised method", vn: "một cách có hệ thống", syn: "methodically, in an organised way", ipa: "/ˌsɪs.təˈmæt.ɪ.kəl.i/", context: "how to go about it systematically" },
+        { w: "rhizomes", lvl: "c2", en: "underground stems that grow sideways and produce roots", vn: "thân rễ", syn: "rootstocks, underground stems", ipa: "/ˈraɪ.zəʊmz/", context: "roots known as rhizomes" },
+        { w: "ecological", lvl: "c1", en: "relating to living things and their environment", vn: "thuộc về sinh thái", syn: "environmental, biological", ipa: "/ˌiː.kəˈlɒdʒ.ɪ.kəl/", context: "the plant's ecological role" },
+        { w: "extends beyond", lvl: "c1", en: "goes further than", vn: "vượt ra ngoài", syn: "goes further than, exceeds", ipa: "phrase", context: "extends beyond providing food for wildlife" },
+        { w: "erosion", lvl: "c1", en: "the gradual wearing away of soil or rock", vn: "sự xói mòn", syn: "wearing away, degradation", ipa: "/ɪˈrəʊ.ʒən/", context: "crucial in preventing soil erosion" },
+        { w: "dynamics", lvl: "c1", en: "the forces that cause change in a system", vn: "động lực, sự biến động", syn: "changes, workings, processes", ipa: "/daɪˈnæm.ɪks/", context: "determining forest structure and dynamics" },
+        { w: "biomass", lvl: "c2", en: "the total amount of living or dead plant material", vn: "sinh khối", syn: "plant matter, organic material", ipa: "/ˈbaɪ.əʊ.mæs/", context: "large areas of dry biomass" },
+        { w: "wildfire", lvl: "b2", en: "a large fire that spreads quickly in a natural area", vn: "cháy rừng", syn: "forest fire, bushfire", ipa: "/ˈwaɪld.faɪər/", context: "dry biomass that attract wildfire" },
+        { w: "regeneration", lvl: "c1", en: "the natural process of growing again", vn: "sự tái sinh", syn: "regrowth, renewal, recovery", ipa: "/rɪˌdʒen.əˈreɪ.ʃən/", context: "the early stages of regeneration" },
+        { w: "canopy", lvl: "c1", en: "the top layer of branches and leaves in a forest", vn: "tán rừng", syn: "treetops, cover, leaf layer", ipa: "/ˈkæn.ə.pi/", context: "when there are gaps in the canopy" },
+        { w: "diversity", lvl: "b2", en: "the existence of many different kinds", vn: "sự đa dạng", syn: "variety, range, richness", ipa: "/daɪˈvɜː.sə.ti/", context: "Patchiness helps to preserve diversity" },
+        { w: "significance", lvl: "c1", en: "importance", vn: "tầm quan trọng", syn: "importance, value, weight", ipa: "/sɪɡˈnɪf.ɪ.kəns/", context: "bamboo's most immediate significance" },
+        { w: "laminates", lvl: "c2", en: "materials made from thin layers pressed together", vn: "vật liệu ép nhiều lớp", syn: "layered boards, veneers", ipa: "/ˈlæm.ɪ.nəts/", context: "used ... as flooring and laminates" },
+        { w: "fibre", lvl: "b2", en: "a thin thread of natural material", vn: "sợi", syn: "thread, strand, filament", ipa: "/ˈfaɪ.bər/", context: "made from bamboo fibre" },
+        { w: "domestic", lvl: "b2", en: "relating to the home or one's own country", vn: "trong gia đình, nội địa", syn: "household, home, local", ipa: "/dəˈmes.tɪk/", context: "domestic applications" },
+        { w: "readily available", lvl: "c1", en: "easy to get", vn: "sẵn có", syn: "easy to obtain, accessible, at hand", ipa: "phrase", context: "the only readily available raw material" },
+        { w: "harvested", lvl: "b2", en: "collected or cut when ready", vn: "được thu hoạch", syn: "gathered, collected, reaped", ipa: "/ˈhɑː.vɪ.stɪd/", context: "Bamboo can be harvested from forest areas" },
+        { w: "converted", lvl: "b2", en: "changed into a different form", vn: "được chuyển đổi", syn: "transformed, turned into, processed", ipa: "/kənˈvɜː.tɪd/", context: "converted simply without expensive machinery" },
+        { w: "substantially", lvl: "c1", en: "to a large degree", vn: "đáng kể", syn: "considerably, greatly, significantly", ipa: "/səbˈstæn.ʃəl.i/", context: "it contributes substantially to poverty alleviation" },
+        { w: "poverty alleviation", lvl: "c2", en: "reducing how poor people are", vn: "xóa đói giảm nghèo", syn: "poverty reduction, easing poverty", ipa: "phrase", context: "contributes substantially to poverty alleviation" },
+        { w: "horticulturists", lvl: "c2", en: "people who grow garden plants", vn: "người làm vườn, nhà nghiên cứu cây cảnh", syn: "gardeners, growers", ipa: "/ˈhɔː.tɪ.kʌl.tʃər.ɪsts/", context: "Keen horticulturists will spot an apparent contradiction" },
+        { w: "contradiction", lvl: "c1", en: "a situation where two facts cannot both be true", vn: "sự mâu thuẫn", syn: "inconsistency, conflict, paradox", ipa: "/ˌkɒn.trəˈdɪk.ʃən/", context: "an apparent contradiction" },
+        { w: "vogue", lvl: "c2", en: "a fashion or popular trend", vn: "trào lưu, mốt", syn: "fashion, trend, craze", ipa: "/vəʊɡ/", context: "the recent vogue for cultivating exotic species" },
+        { w: "exotic", lvl: "b2", en: "coming from a distant, foreign country", vn: "ngoại lai, lạ", syn: "foreign, non-native, unusual", ipa: "/ɪɡˈzɒt.ɪk/", context: "cultivating exotic species in their gardens" },
+        { w: "kept in check", lvl: "c1", en: "controlled or limited", vn: "được kiểm soát", syn: "controlled, restrained, limited", ipa: "phrase", context: "if it isn't kept in check" },
+        { w: "perceive", lvl: "c1", en: "to see or think of something in a particular way", vn: "nhận thức, cho là", syn: "regard, view, see", ipa: "/pəˈsiːv/", context: "don't perceive it as being under threat" },
+        { w: "invasive", lvl: "c1", en: "spreading quickly and harming other plants", vn: "xâm lấn", syn: "intrusive, spreading, aggressive", ipa: "/ɪnˈveɪ.sɪv/", context: "a lot of bamboo species are very invasive" },
+        { w: "arboretum", lvl: "c2", en: "a garden where trees are grown for study", vn: "vườn cây gỗ (để nghiên cứu)", syn: "tree garden, tree collection", ipa: "/ˌɑː.bərˈiː.təm/", context: "arboretum manager at the Royal Botanic Gardens" },
+        { w: "habitat", lvl: "b2", en: "the natural home of a plant or animal", vn: "môi trường sống", syn: "environment, home, territory", ipa: "/ˈhæb.ɪ.tæt/", context: "What is under threat is its habitat" },
+        { w: "routinely", lvl: "c1", en: "as a normal, regular practice", vn: "thường lệ", syn: "regularly, usually, as standard", ipa: "/ruːˈtiːn.li/", context: "bamboo species are routinely protected" },
+        { w: "ecosystems", lvl: "b2", en: "all the living things in an area and their environment", vn: "hệ sinh thái", syn: "environments, habitats", ipa: "/ˈiː.kəʊˌsɪs.təmz/", context: "as part of forest ecosystems" },
+        { w: "reserves", lvl: "b2", en: "protected areas for wildlife", vn: "khu bảo tồn", syn: "sanctuaries, protected areas", ipa: "/rɪˈzɜːvz/", context: "in national parks and reserves" },
+        { w: "next to nothing", lvl: "c1", en: "almost nothing", vn: "gần như không có gì", syn: "hardly anything, very little", ipa: "phrase", context: "there is next to nothing that protects bamboo" },
+        { w: "for its own sake", lvl: "c1", en: "because of its own value, not for another purpose", vn: "vì chính bản thân nó", syn: "in itself, intrinsically", ipa: "phrase", context: "protects bamboo in the wild for its own sake" },
+        { w: "establish", lvl: "b2", en: "to set up or create", vn: "thiết lập", syn: "set up, create, introduce", ipa: "/ɪˈstæb.lɪʃ/", context: "to establish effective measures" },
+        { w: "second-class", lvl: "c1", en: "considered less important than others", vn: "hạng hai, kém quan trọng", syn: "inferior, lesser, minor", ipa: "/ˌsek.əndˈklɑːs/", context: "bamboo has been perceived as a second-class plant" },
+        { w: "overlook", lvl: "c1", en: "to fail to notice or consider", vn: "bỏ qua, xem nhẹ", syn: "ignore, neglect, miss", ipa: "/ˌəʊ.vəˈlʊk/", context: "a tendency to overlook the plants" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
